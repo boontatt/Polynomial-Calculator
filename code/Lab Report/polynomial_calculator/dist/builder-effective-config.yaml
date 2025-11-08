@@ -1,0 +1,36 @@
+directories:
+  output: dist
+  buildResources: build
+extraResources:
+  - from: polynomials.txt
+    to: extraResources/polynomials.txt
+  - from: error.txt
+    to: extraResources/error.txt
+  - from: root.txt
+    to: extraResources/root.txt
+  - from: output.txt
+    to: extraResources/output.txt
+  - from: lex_yacc.exe
+    to: extraResources/lex_yacc.exe
+appId: com.XMUM.PolynomialCalculator
+win:
+  target: nsis
+  icon: path/to/your/icon.ico
+files:
+  - filter:
+      - main.js
+      - render.js
+      - preload.js
+      - index.html
+      - styles.css
+      - lex_yacc.exe
+      - error.txt
+      - root.txt
+      - output.txt
+      - polynomials.txt
+      - lex.l
+      - yacc.y
+      - y.tab.h
+      - y.tab.c
+      - lex.yy.c
+electronVersion: 33.2.1

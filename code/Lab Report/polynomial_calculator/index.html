@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polynomial Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="calculator-container">
+      <h1>Polynomial Calculator</h1>
+
+      <!-- Polynomial Storage Section -->
+      <div class="storage-section">
+        <label>Stored Polynomial:</label>
+        <div class="actions-section">
+          <button id="selectButton">Select</button>
+          <button id="deleteButton" class="delete-button" style="display: none;">Delete</button>
+        </div>
+      </div>
+      <div class="polynomial-storage">
+        <ul id="polynomialList"></ul>
+      </div>
+
+      <!-- Input for Adding Polynomial -->
+      <div class="input-section">
+        <label for="polynomialInput">Input:</label>
+        <input
+          type="text"
+          id="polynomialInput"
+          placeholder="Enter Polynomial (e.g., 3*x^2 + 2)"
+        />
+        <button id="addPolynomialButton">Input Polynomial</button>
+      </div>
+
+      <div class="equation-section">
+        <label for="equation">Equation:</label>
+        <div class="button-container">
+          <button id="clearButton" class="clear-button-right">Clear</button>
+          <button id="calculateButton" class="calculate-button-right">Calculate</button>
+        </div>
+      </div>
+      <textarea id="equation"></textarea>
+
+      <div class="result-container" id="intervalContainer" style="display: none;">
+        <label>Interval(Bisection Method):</label>
+        <div class="interval-inputs">
+          <label for="interval-x1">x1:</label>
+          <input type="number" id="interval-x1" placeholder="Default: 0" />
+          <label for="interval-x2">x2:</label>
+          <input type="number" id="interval-x2" placeholder="Default: 1" />
+          <div class="sign-box">
+            <span class="sign-label">*f(x1) and f(x2) must be opposite sign*</span>
+        </div>
+        </div>
+      </div>
+
+      <div class="main-container" id="operationsSection">
+        <div class="left-section">
+          <div class="operations-section">
+            <label>Operations:</label>
+            <div class="operations-buttons">
+              <button id="addButton">Add</button>
+              <button id="subtractButton">Subtract</button>
+              <button id="multiplyButton">Multiply</button>
+              <button id="rootButton">Root</button>
+              <button id="derivativeButton">Derivative</button>
+              <button id="integrateButton">Integrate</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="right-section"  id="resultSection">
+          <div class="result-root-row">
+            <h4>Result:</h4>
+            <div class="root-display" id="rootContainer" style="display: none;">
+              <label for="rootBox">Root:</label>
+              <input id="rootBox" class="non-editable-box" type="text" readonly />
+            </div>
+          </div>
+        
+          <div id="results" class="scrollable-container"></div>
+        </div>
+      </div>
+      
+    </div>
+    <script src="render.js"></script>
+  </body>
+</html>
